@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grid Battle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="game-container">
+    <div class="player-select">
+      <div id="xBox" class="symbol-box active" onclick="setPlayer('X')">X</div>
+      <h2 id="statusText">Choose</h2>
+      <div id="oBox" class="symbol-box" onclick="setPlayer('O')">O</div>
+    </div>
+
+    <div id="grid" class="grid-board">
+      <!-- 3x3 grid -->
+      <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+      <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+      <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+    </div>
+
+    <button id="resetGame">Play Again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
