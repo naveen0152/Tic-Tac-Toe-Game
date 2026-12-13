@@ -27,6 +27,7 @@ function handleMove(tile, index) {
 
   if (!checkWin()) {
     switchTurn();
+    aiThinking = true; // block clicks while the computer is "thinking"
     setTimeout(aiMove, 800);
   }
 }
@@ -48,8 +49,7 @@ function updateHighlight() {
 }
 
 function aiMove() {
-  aiThinking = true;
-  let emptyIndices = board.map((val, idx) => val === '' ? idx : null).filter(idx => idx !== null);
+  const emptyIndices = board.map((val, idx) => val === '' ? idx : null).filter(idx => idx !== null);
 
   if (emptyIndices.length === 0) return;
 
@@ -100,7 +100,7 @@ resetGame.addEventListener('click', () => {
   board.fill('');
   tiles.forEach(tile => {
     tile.textContent = '';
-    tile.style.background = '#1e293b';
+    tile.style.background = ''; // let the CSS background and hover apply again
   });
 
   resetGame.style.visibility = 'hidden';
